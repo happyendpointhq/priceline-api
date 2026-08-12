@@ -1,147 +1,288 @@
-# Priceline API Pro – Real-Time Travel Data for Developers
+# Priceline API
 
-Unlock the full power of **Priceline.com**’s travel data with **Priceline API Pro**, the most advanced, reliable, and developer-friendly API available on the market today. Whether you’re building a travel booking platform, a hotel price comparison tool, or an all-in-one travel app, our API provides the speed, reliability, and depth you need to succeed.
+Real-time access to Priceline travel data: hotel search with room-level pricing
+and availability, hotel reviews, flight search for one-way and round trips, and
+car rental search across hundreds of providers. Clean JSON over a normal REST
+API, so there is no scraping, no proxy rotation, and no HTML parsing to maintain.
 
-**Built by [Happy Endpoint](https://happyendpoint.com)**
+Built and maintained by [Happy Endpoint](https://happyendpoint.com). Not
+affiliated with, endorsed by, or connected to Priceline.
 
-[![Platform](https://img.shields.io/badge/Platform-RapidAPI-blue)](https://rapidapi.com/)
-[![Status](https://img.shields.io/badge/Status-Production%20Ready-success)]()
-[![Uptime](https://img.shields.io/badge/Uptime-99.9%25-brightgreen)]()
-[![Response Time](https://img.shields.io/badge/Latency-<400ms-blueviolet)]()
-
-**Last Updated:** March 5, 2026
-
----
-
-## Why Priceline API Pro is the Best Choice
-
-In the fast-moving world of travel technology, outdated or unreliable APIs can cost you time, money, and users. **Priceline API Pro** solves this problem by delivering:
-
-* ⚡ **Blazing Fast & Reliable Performance** – With 99.9% uptime, your application stays online and responsive.
-* 🔄 **Truly Real-Time Data** – Get instant access to the latest pricing, availability, and booking details for hotels, flights, and car rentals. No cached data, no stale results.
-* 📚 **Comprehensive Endpoints** – From location autocomplete to granular hotel room pricing, we cover all the data you need in one API.
-* 😊 **Developer-Friendly Experience** – Clean JSON responses, intuitive endpoints, and thorough documentation make integration fast and simple.
-
-Whether you’re building a small project or a large-scale travel aggregator, our API gives you a solid foundation to deliver exceptional experiences.
+- Subscribe on RapidAPI: https://rapidapi.com/happyendpoint/api/priceline-api-pro
+- Product page: https://happyendpoint.com/library/priceline-pro
+- Hosted docs: https://happyendpointhq.github.io/priceline-api/
 
 ---
 
-## Key Features
+## What you get
 
-### 1. Hotel Data & Booking
-
-* **Search Hotels:** Find hotels by location, star rating, amenities, date availability, and more.
-* **Hotel Details:** Access full hotel information including photos, policies, amenities, and descriptions.
-* **Room & Pricing Data:** Retrieve granular, real-time pricing for every available room with cancellation policies and special rates.
-* **Hotel Reviews:** Aggregate and analyze hotel reviews to improve your user experience.
-
-### 2. Flights
-
-* **Flight Search:** Search one-way, round-trip, and multi-city flights in real-time.
-* **Flight Attributes:** Include options such as cabin class, carry-on baggage, and seat availability.
-* **Sorting Options:** Filter by fastest route, cheapest fare, or best combination.
-
-### 3. Car Rentals
-
-* **Rental Car Search:** Find rental cars by pick-up location, drop-off location, date, time, and vehicle type.
-* **Real-Time Pricing:** Access current rental rates and availability for hundreds of providers.
-
-### 4. Location Search
-
-* **Autocomplete:** Predictive, fast location search for cities, airports, hotels, and attractions.
-* **Advanced Autocomplete:** Suggest results based on user preferences and search context.
+- Location autocomplete for cities, airports, hotels, and attractions
+- Hotel search filtered by dates, occupancy, star rating, amenities, and rate
+  options such as free cancellation
+- Hotel detail records including photos, policies, and amenities
+- Room-level pricing and availability with cancellation policies
+- Hotel reviews
+- Flight search, one-way and round trip, with cabin class and baggage attributes
+- Car rental search by location, date, and time window
 
 ---
 
-## Available Endpoints
+## Getting started
 
-Here’s a breakdown of all endpoints included in **Priceline API Pro**:
+### 1. Get an API key
 
-### Helper Endpoints
+Subscribe on RapidAPI. There is a free tier:
+https://rapidapi.com/happyendpoint/api/priceline-api-pro
 
-* `/auto-complete-location` – Fast, predictive location search
-* `/advance-auto-complete-location` – Smart, context-aware autocomplete
+### 2. Find a location ID
 
-### Hotel Endpoints
-
-* `/hotels-search` – Comprehensive hotel search by criteria
-* `/hotel-details` – Detailed hotel information
-* `/hotel-reviews-by-hotelid` – Review aggregation per hotel
-* `/hotel-room-and-price-details` – Real-time room availability and pricing
-
-### Rental Car Endpoints
-
-* `/search-rental-car` – Search rental cars with real-time rates
-
-### Flight Endpoints
-
-* `/search-flights` – Search flights for one-way, round-trip, and multi-city
-* `/round-trip-search-flights` – Specifically optimized for round-trip queries
-
----
-
-## Example Requests
-
-### Health Check
+Hotel search takes a location ID rather than a city name, so this is the first
+call you make.
 
 ```bash
-curl --request GET \
-  --url https://priceline-api-pro.p.rapidapi.com/health \
-  --header 'x-rapidapi-host: priceline-api-pro.p.rapidapi.com' \
-  --header 'x-rapidapi-key: YOUR_API_KEY'
+curl "https://priceline-api-pro.p.rapidapi.com/auto-complete-location?query=new%20york" \
+  -H "x-rapidapi-host: priceline-api-pro.p.rapidapi.com" \
+  -H "x-rapidapi-key: YOUR_RAPIDAPI_KEY"
 ```
 
-### Hotel Search
+### 3. Search hotels
 
 ```bash
-curl --request GET \
-  --url 'https://priceline-api-pro.p.rapidapi.com/hotels-search?locationID=3000016152&date_checkout=03-07-2026&date_checkin=03-05-2026&bed_counts=1,2&room_count=1&children_count=1-6&adult_person_count=2&star_ratings=2,2.5,3,3.5,4,4.5,5&currency=USD&offset=0&rate_option=FREE_CANCELLATION,PAY_LATER&sort_order=HDR&available_amenities=FINTRNT' \
-  --header 'x-rapidapi-host: priceline-api-pro.p.rapidapi.com' \
-  --header 'x-rapidapi-key: YOUR_API_KEY'
+curl "https://priceline-api-pro.p.rapidapi.com/hotels-search?locationID=3000016152&date_checkin=03-05-2026&date_checkout=03-07-2026&adult_person_count=2&room_count=1&currency=USD&sort_order=HDR" \
+  -H "x-rapidapi-host: priceline-api-pro.p.rapidapi.com" \
+  -H "x-rapidapi-key: YOUR_RAPIDAPI_KEY"
 ```
 
-### Rental Car Search
+### Python
 
-```bash
-curl --request GET \
-  --url 'https://priceline-api-pro.p.rapidapi.com/search-rental-car?pick_up_location=40.758867,-73.984877&pick_up_time=12:00&drop_off_time=15:00&drop_off_location=JFK&pick_up_date=2026-03-05&drop_off_date=2026-03-07&currency=USD' \
-  --header 'x-rapidapi-host: priceline-api-pro.p.rapidapi.com' \
-  --header 'x-rapidapi-key: YOUR_API_KEY'
+```python
+import os
+
+import requests
+
+HOST = "priceline-api-pro.p.rapidapi.com"
+HEADERS = {
+    "x-rapidapi-host": HOST,
+    "x-rapidapi-key": os.environ["RAPIDAPI_KEY"],
+}
+
+
+def get(path, **params):
+    r = requests.get(
+        f"https://{HOST}{path}",
+        params={k: v for k, v in params.items() if v is not None},
+        headers=HEADERS,
+        timeout=30,
+    )
+    r.raise_for_status()
+    return r.json()
+
+
+locations = get("/auto-complete-location", query="new york")
+
+hotels = get(
+    "/hotels-search",
+    locationID="3000016152",
+    date_checkin="03-05-2026",     # MM-DD-YYYY
+    date_checkout="03-07-2026",
+    adult_person_count=2,
+    room_count=1,
+    currency="USD",
+    sort_order="HDR",
+)
 ```
 
-### Flight Search
+### JavaScript
 
-```bash
-curl --request GET \
-  --url 'https://priceline-api-pro.p.rapidapi.com/search-flights?num_adults=1&flight_type=ONE_WAY&attributes=CARRY_ON,SEATS&return_date=03-07-2026&departure_date=03-05-2026&cabin_class=ECO&sort_options=FASTEST&origin_airport_code=JFK&destination_airport_code=LAX' \
-  --header 'x-rapidapi-host: priceline-api-pro.p.rapidapi.com' \
-  --header 'x-rapidapi-key: YOUR_API_KEY'
+```javascript
+const HOST = 'priceline-api-pro.p.rapidapi.com';
+
+async function get(path, params = {}) {
+  const url = new URL(`https://${HOST}${path}`);
+  for (const [k, v] of Object.entries(params)) {
+    if (v != null) url.searchParams.set(k, v);
+  }
+
+  const res = await fetch(url, {
+    headers: {
+      'x-rapidapi-host': HOST,
+      'x-rapidapi-key': process.env.RAPIDAPI_KEY,
+    },
+  });
+  if (!res.ok) throw new Error(`Priceline API ${res.status}`);
+  return res.json();
+}
+
+const hotels = await get('/hotels-search', {
+  locationID: '3000016152',
+  date_checkin: '03-05-2026',
+  date_checkout: '03-07-2026',
+  adult_person_count: 2,
+  currency: 'USD',
+});
 ```
 
 ---
 
-## Why Developers Love Us
+## Endpoints
 
-> "Priceline API Pro made it easy to integrate real-time travel data into our app. Fast, reliable, and simple!" – Happy Developer
+Base URL: `https://priceline-api-pro.p.rapidapi.com`
 
-* **Speed & Reliability:** No downtime, no slow responses.
-* **Comprehensive Data:** Every endpoint you need for hotels, flights, and cars.
-* **Excellent Support:** We’re here to help, always.
+### Locations
+
+| Endpoint | Returns |
+|---|---|
+| `GET /auto-complete-location` | Location suggestions. Returns the IDs hotel search needs |
+| `GET /advance-auto-complete-location` | Location suggestions with finer control over result types |
+
+### Hotels
+
+| Endpoint | Returns |
+|---|---|
+| `GET /hotels-search` | Hotels matching dates, occupancy, and filters |
+| `GET /hotel-details` | Full record for one hotel |
+| `GET /hotel-room-and-price-details` | Room types with prices, rates, and cancellation policies |
+| `GET /hotel-reviews-by-hotelid` | Guest reviews for one hotel |
+
+### Flights
+
+| Endpoint | Returns |
+|---|---|
+| `GET /search-flights` | Flight search, one-way or round trip |
+| `GET /round-trip-search-flights` | Round trip search |
+
+### Cars
+
+| Endpoint | Returns |
+|---|---|
+| `GET /search-rental-car` | Rental cars by pickup and dropoff location and time |
+
+### Service
+
+| Endpoint | Returns |
+|---|---|
+| `GET /status` | Service health |
+
+---
+
+## Parameter notes
+
+Worth reading before your first search, because the formats are not uniform
+across the API.
+
+**Hotel dates use `MM-DD-YYYY`.** So `date_checkin=03-05-2026` means 5 March
+2026. Car rental dates use `YYYY-MM-DD` instead, so do not assume one format
+throughout.
+
+**Multi-value filters are comma separated.** For example
+`star_ratings=3,3.5,4,4.5,5` or `rate_option=FREE_CANCELLATION,PAY_LATER`.
+
+**Car pickup locations accept coordinates or an airport code.** Either
+`pick_up_location=40.758867,-73.984877` or `pick_up_location=JFK` works.
+
+**Hotel search needs a `locationID` from autocomplete**, not a city name.
+
+---
+
+## Using this API from Claude, Cursor, or another MCP client
+
+RapidAPI hosts an MCP server, so you can query this API from an AI assistant
+without writing any code:
+
+```json
+{
+  "mcpServers": {
+    "Priceline Travel": {
+      "command": "npx",
+      "args": [
+        "mcp-remote",
+        "https://mcp.rapidapi.com",
+        "--header",
+        "x-api-host: priceline-api-pro.p.rapidapi.com",
+        "--header",
+        "x-api-key: YOUR_RAPIDAPI_KEY"
+      ]
+    }
+  }
+}
+```
+
+| Client | Config path |
+|---|---|
+| Claude Desktop (macOS) | `~/Library/Application Support/Claude/claude_desktop_config.json` |
+| Claude Desktop (Windows) | `%APPDATA%\Claude\claude_desktop_config.json` |
+| Cursor | `~/.cursor/mcp.json` |
+| Claude Code | `.mcp.json` in your project root |
+
+---
+
+## What people build with this
+
+- Hotel and flight comparison sites
+- Travel booking platforms and metasearch
+- Corporate travel dashboards
+- Price monitoring and fare alert tools
+- Travel affiliate content with live pricing
+- Itinerary planners combining hotels, flights, and cars
+
+---
+
+## FAQ
+
+### Does Priceline have an official public API?
+
+Priceline runs partner integrations, but there is no open self-serve API for
+general developers. This API is built and maintained by Happy Endpoint and is not
+affiliated with Priceline.
+
+### Is there a free tier?
+
+Yes. RapidAPI hosts a free plan with a monthly request quota, enough to prototype
+against.
+
+### Why does my hotel search return nothing?
+
+Two usual causes. Hotel dates are `MM-DD-YYYY`, not `YYYY-MM-DD`, and
+`locationID` has to come from `/auto-complete-location` rather than being a city
+name.
+
+### Can I get room-level prices, not just a nightly rate?
+
+Yes. `/hotel-room-and-price-details` returns individual room types with their
+prices, rate options, and cancellation policies.
+
+### Can I filter by free cancellation?
+
+Yes. Pass `rate_option=FREE_CANCELLATION`, optionally combined with `PAY_LATER`
+as a comma separated list.
+
+### Do you cover other travel platforms?
+
+VRBO is in the catalogue. See
+[happyendpoint.com/library](https://happyendpoint.com/library).
+
+---
+
+## Related repos
+
+- [sephora-api](https://github.com/happyendpointhq/sephora-api) - beauty product data
+- [ikea-api](https://github.com/happyendpointhq/ikea-api) - IKEA product, category, and store data
+- [bayut-api-python-examples](https://github.com/happyendpointhq/bayut-api-python-examples) - runnable Python patterns that transfer to this API
+- [bayut-api-postman-collection](https://github.com/happyendpointhq/bayut-api-postman-collection) - our Postman collection format
 
 ---
 
 ## About Happy Endpoint
 
-We’re passionate about APIs and developers. **Happy Endpoint** believes that every API call should end with a smile. From real-time travel data to developer-friendly integrations, our mission is simple: **make data accessible, reliable, and fast.**
+[Happy Endpoint](https://happyendpoint.com) builds and maintains real-time data
+APIs for property portals, retailers, and marketplaces. All APIs are available on
+RapidAPI with a free tier.
 
-Visit us: [happyendpoint.com](https://happyendpoint.com)
+- Catalogue: [happyendpoint.com/library](https://happyendpoint.com/library)
+- Datasets: [happyendpoint.com/datasets](https://happyendpoint.com/datasets)
+- Documentation: [docs.happyendpoint.com](https://docs.happyendpoint.com)
+- Contact: happyendpointhq@gmail.com
 
----
+## Licence
 
-## SEO & Keywords (for GitHub visibility)
-
-**Priceline API, Priceline travel API, Priceline hotel API, Priceline flight API, Priceline car rental API, travel booking API, hotel search API, real-time hotel pricing API, flight search API, car rental search API, travel data API, hotel rooms pricing API, hotel availability API, travel aggregator API, OTA API, travel deals API, hotel details API, location autocomplete API, RapidAPI travel API, real-time travel data API, vacation rental data API, global travel data API, hotel inventory API, real-time OTA pricing API**
-
----
-
-> **Disclaimer:** This API is an independent service and is not affiliated with, endorsed, or sponsored by **Priceline.com**. All data is retrieved from publicly available sources.
+MIT. See [LICENSE](LICENSE).
