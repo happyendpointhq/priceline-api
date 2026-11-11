@@ -11,6 +11,8 @@ affiliated with, endorsed by, or connected to Priceline.
 - Subscribe on RapidAPI: https://rapidapi.com/happyendpoint/api/priceline-api-pro
 - Product page: https://happyendpoint.com/library/priceline-pro
 - Hosted docs: https://happyendpointhq.github.io/priceline-api/
+- Postman documentation: https://documenter.getpostman.com/view/56555678/2sBYHaMcBJ
+- Postman collection (fork and run): https://www.postman.com/happyendpoints-team/priceline-api
 
 ---
 
