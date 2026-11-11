@@ -265,6 +265,7 @@ VRBO is in the catalogue. See
 
 ## Related repos
 
+- [noon-api](https://github.com/happyendpointhq/noon-api) - Noon product prices, Buy Box sellers and offers in the Gulf
 - [sephora-api](https://github.com/happyendpointhq/sephora-api) - beauty product data
 - [ikea-api](https://github.com/happyendpointhq/ikea-api) - IKEA product, category, and store data
 - [bayut-api-python-examples](https://github.com/happyendpointhq/bayut-api-python-examples) - runnable Python patterns that transfer to this API
