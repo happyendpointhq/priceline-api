@@ -267,6 +267,7 @@ VRBO is in the catalogue. See
 
 ## Related repos
 
+- [happyendpoint-apify-actors](https://github.com/happyendpointhq/happyendpoint-apify-actors) - a no-code Priceline hotels scraper on Apify, and 58 more for other platforms
 - [noon-api](https://github.com/happyendpointhq/noon-api) - Noon product prices, Buy Box sellers and offers in the Gulf
 - [sephora-api](https://github.com/happyendpointhq/sephora-api) - beauty product data
 - [ikea-api](https://github.com/happyendpointhq/ikea-api) - IKEA product, category, and store data
