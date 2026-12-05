@@ -186,6 +186,18 @@ throughout.
 
 ---
 
+## No-code scrapers on Apify
+
+Prefer a form to code? We publish a Priceline scraper on the Apify Store. Fill in the input, run it once or on a schedule, and export the results as JSON, CSV or Excel. Runs are billed to your own Apify account. For live data inside an app, use this API.
+
+| Actor | What it collects |
+|---|---|
+| [Priceline Hotels Scraper](https://apify.com/happyendpoint/priceline-hotels-scraper) | Priceline hotel scraper & API: extract real-time hotel prices, room rates, availability, star and guest ratings, amenities, photos and verified reviews for any city and dates. Hotel price monitoring and travel/OTA data. No proxies or location IDs needed. Export CSV, Excel. Booking.com alternative. |
+
+How the actors, this API and our datasets compare: [Priceline scraper guide](https://happyendpoint.com/priceline-scraper?utm_source=github&utm_medium=readme&utm_campaign=priceline-api). All 59 of our actors, for 27 platforms: [happyendpoint-apify-actors](https://github.com/happyendpointhq/happyendpoint-apify-actors).
+
+---
+
 ## Using this API from Claude, Cursor, or another MCP client
 
 RapidAPI hosts an MCP server, so you can query this API from an AI assistant
